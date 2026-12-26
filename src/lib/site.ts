@@ -1,3 +1,5 @@
+export const materaMapPath = '/matera-travel-map/';
+
 export const siteConfig = {
   siteName: 'Palombarolungo.com · Guida indipendente',
   baseUrl: 'https://www.palombarolungo.com',

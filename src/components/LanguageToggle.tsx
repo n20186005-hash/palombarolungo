@@ -3,11 +3,16 @@
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { localeNames, type Locale } from '@/i18n/config';
+import { localizedPath, materaMapPath, normalizePath } from '@/lib/site';
 
 export default function LanguageToggle({ locale }: { locale: string }) {
   const pathname = usePathname();
 
   const getTargetPath = (targetLocale: string) => {
+    if (normalizePath(pathname) === localizedPath(locale, materaMapPath)) {
+      return localizedPath(targetLocale, materaMapPath);
+    }
+
     const segments = pathname.split('/').filter(Boolean);
     const hasLocalePrefix = segments[0] === 'it' || segments[0] === 'zh-hant';
 
